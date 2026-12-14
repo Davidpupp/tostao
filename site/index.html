@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tostão — PIX, boleto, CPF/CNPJ e dias úteis em TypeScript</title>
+  <meta name="description" content="Gere e leia PIX copia e cola, decodifique boletos, valide CPF e o novo CNPJ alfanumérico e conte dias úteis. Biblioteca open source, zero dependências, tudo roda no navegador.">
+  <meta property="og:title" content="tostão — o kit brasileiro de pagamentos e documentos">
+  <meta property="og:description" content="PIX, boleto, CNPJ alfanumérico, feriados e QR Code. Zero dependências.">
+  <meta name="theme-color" content="#10261e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f2d53c'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2310261e' stroke-width='2' stroke-dasharray='2 2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-weight='700' font-size='14' text-anchor='middle' fill='%2310261e'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&family=Doto:wght@700;900&family=Rubik+Dirt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="grao" aria-hidden="true"></div>
+
+  <main class="balcao">
+    <section class="apresentacao">
+      <p class="selo">open source · TypeScript · zero dependências</p>
+      <h1 class="marca">tostão</h1>
+      <div class="letreiro" aria-hidden="true">
+        <div class="letreiro-faixa">
+          <span>PIX · BR CODE · CRC16 ✦ FATOR DE VENCIMENTO 1000 = 22/02/2025 ✦ CNPJ 12.ABC.345/01DE-35 ✦ QR CODE V1–V40 ✦ FERIADOS E DIAS ÚTEIS ✦ </span>
+          <span>PIX · BR CODE · CRC16 ✦ FATOR DE VENCIMENTO 1000 = 22/02/2025 ✦ CNPJ 12.ABC.345/01DE-35 ✦ QR CODE V1–V40 ✦ FERIADOS E DIAS ÚTEIS ✦ </span>
+        </div>
+      </div>
+      <p class="lema">O kit que todo sistema brasileiro acaba reescrevendo: PIX copia e cola, boleto, CPF, CNPJ alfanumérico, feriados e QR Code. Este cupom roda a biblioteca de verdade, aqui no seu navegador; nada é enviado para servidor nenhum.</p>
+
+      <button class="instalar" type="button" data-copiar="npm i github:Davidpupp/tostao" aria-label="Copiar comando de instalação">
+        <span class="prompt">$</span> npm i github:Davidpupp/tostao <span class="dica">copiar</span>
+      </button>
+
+      <ul class="destaques">
+        <li><b>PIX</b> gera e lê o BR Code e confere o CRC16. Reproduz byte a byte o exemplo do Banco Central.</li>
+        <li><b>Boleto</b> lê linha digitável e código de barras, aponta o dígito errado e já entende a virada do fator de vencimento em fevereiro de 2025.</li>
+        <li><b>CNPJ</b> com letras, o formato que a Receita começou a emitir em julho de 2026.</li>
+        <li><b>QR Code</b> escrito do zero e validado contra o leitor ZXing nas 40 versões.</li>
+      </ul>
+
+      <nav class="links" aria-label="Links do projeto">
+        <a href="https://github.com/Davidpupp/tostao">código no GitHub</a>
+        <a href="https://github.com/Davidpupp/tostao#readme">documentação</a>
+        <a href="https://github.com/Davidpupp">autor</a>
+      </nav>
+    </section>
+
+    <section class="impressora" aria-label="Playground da biblioteca">
+      <div class="fenda" aria-hidden="true"></div>
+      <div class="rolo">
+        <article class="cupom">
+          <header class="cupom-topo">
+            <p class="cupom-loja">TOSTÃO · CUPOM DE TESTE</p>
+            <p>CNPJ 12.ABC.345/01DE-35</p>
+            <p>SOROCABA · SP</p>
+            <p class="cupom-meta"><span id="data-cupom"></span><span id="coo"></span></p>
+            <p class="cupom-aviso">NÃO É DOCUMENTO FISCAL</p>
+          </header>
+
+          <div class="abas" role="tablist" aria-label="Ferramentas">
+            <button role="tab" id="aba-pix" data-aba="pix" aria-controls="painel-pix" aria-selected="true">PIX</button>
+            <button role="tab" id="aba-ler" data-aba="ler" aria-controls="painel-ler" aria-selected="false" tabindex="-1">LER PIX</button>
+            <button role="tab" id="aba-boleto" data-aba="boleto" aria-controls="painel-boleto" aria-selected="false" tabindex="-1">BOLETO</button>
+            <button role="tab" id="aba-doc" data-aba="doc" aria-controls="painel-doc" aria-selected="false" tabindex="-1">CPF/CNPJ</button>
+            <button role="tab" id="aba-uteis" data-aba="uteis" aria-controls="painel-uteis" aria-selected="false" tabindex="-1">DIAS ÚTEIS</button>
+          </div>
+
+          <section role="tabpanel" id="painel-pix" aria-labelledby="aba-pix" class="painel">
+            <form id="form-pix" class="campos" autocomplete="off">
+              <label class="campo"><span>CHAVE</span><input name="chave" value="loja@exemplo.com" spellcheck="false" required></label>
+              <label class="campo"><span>NOME</span><input name="nome" value="Padaria Pão Quente" maxlength="60"></label>
+              <label class="campo"><span>CIDADE</span><input name="cidade" value="Sorocaba" maxlength="40"></label>
+              <label class="campo"><span>VALOR R$</span><input name="valor" value="12,50" inputmode="decimal" placeholder="livre"></label>
+              <label class="campo"><span>TXID</span><input name="txid" placeholder="opcional" spellcheck="false" maxlength="25"></label>
+              <label class="campo"><span>MENSAGEM</span><input name="descricao" placeholder="opcional" maxlength="60"></label>
+              <button class="imprimir" type="submit">IMPRIMIR PIX</button>
+            </form>
+            <div class="saida" id="saida-pix" aria-live="polite"></div>
+          </section>
+
+          <section role="tabpanel" id="painel-ler" aria-labelledby="aba-ler" class="painel" hidden>
+            <label class="campo bloco"><span>COLE UM PIX COPIA E COLA</span>
+              <textarea id="entrada-ler" rows="4" spellcheck="false" placeholder="00020126..."></textarea>
+            </label>
+            <div class="acoes">
+              <button type="button" id="exemplo-bcb">EXEMPLO DO BANCO CENTRAL</button>
+              <button type="button" id="usar-gerado">USAR O PIX GERADO</button>
+            </div>
+            <div class="saida" id="saida-ler" aria-live="polite"></div>
+          </section>
+
+          <section role="tabpanel" id="painel-boleto" aria-labelledby="aba-boleto" class="painel" hidden>
+            <label class="campo bloco"><span>LINHA DIGITÁVEL OU CÓDIGO DE BARRAS</span>
+              <textarea id="entrada-boleto" rows="3" spellcheck="false" inputmode="numeric" placeholder="34191.09008 00000.000000 ..."></textarea>
+            </label>
+            <div class="acoes">
+              <button type="button" id="exemplo-boleto">GERAR BOLETO DE EXEMPLO</button>
+              <button type="button" id="estragar-boleto">ERRAR UM DÍGITO</button>
+            </div>
+            <div class="saida" id="saida-boleto" aria-live="polite"></div>
+          </section>
+
+          <section role="tabpanel" id="painel-doc" aria-labelledby="aba-doc" class="painel" hidden>
+            <label class="campo"><span>CPF/CNPJ</span><input id="entrada-doc" spellcheck="false" autocapitalize="characters" placeholder="12.ABC.345/01DE-35"></label>
+            <div class="acoes">
+              <button type="button" data-gerar="cpf">GERAR CPF</button>
+              <button type="button" data-gerar="cnpj">GERAR CNPJ</button>
+              <button type="button" data-gerar="cnpj-alfa">GERAR CNPJ COM LETRAS</button>
+            </div>
+            <div class="saida" id="saida-doc" aria-live="polite"></div>
+          </section>
+
+          <section role="tabpanel" id="painel-uteis" aria-labelledby="aba-uteis" class="painel" hidden>
+            <form id="form-uteis" class="campos">
+              <label class="campo"><span>A PARTIR DE</span><input type="date" name="data" required></label>
+              <label class="campo"><span>SOMAR</span><input type="number" name="n" value="5" step="1" required></label>
+              <label class="campo marcar"><input type="checkbox" name="facultativos"><span>CARNAVAL E CORPUS CHRISTI NÃO SÃO ÚTEIS</span></label>
+            </form>
+            <div class="saida" id="saida-uteis" aria-live="polite"></div>
+          </section>
+
+          <footer class="cupom-rodape">
+            <p>OBRIGADO PELA PREFERÊNCIA</p>
+            <div class="barras-rodape" id="barras-rodape" aria-hidden="true"></div>
+            <p class="miudo">feito por Davi Pupp · licença MIT</p>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

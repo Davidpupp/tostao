@@ -1,0 +1,55 @@
+{
+  "name": "tostao",
+  "version": "1.0.0",
+  "description": "PIX copia e cola, boleto, CPF, CNPJ alfanumérico, feriados, dias úteis e QR Code — kit brasileiro em TypeScript, zero dependências.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "tostao": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepare": "npm run build",
+    "site": "npm run build && node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "keywords": [
+    "pix",
+    "brcode",
+    "boleto",
+    "linha-digitavel",
+    "cpf",
+    "cnpj",
+    "cnpj-alfanumerico",
+    "feriados",
+    "dias-uteis",
+    "qrcode",
+    "brasil"
+  ],
+  "author": "Davi Pupp (https://github.com/Davidpupp)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Davidpupp/tostao.git"
+  },
+  "homepage": "https://davidpupp.github.io/tostao/",
+  "bugs": "https://github.com/Davidpupp/tostao/issues",
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}
